@@ -2,8 +2,8 @@
 <html>
 
 <head>
-    <title>{Title}</title>
-    <link rel="shortcut icon" href="{Favicon}">
+    <title>𝐓𝐄𝐗𝐓</title>
+    <link id="favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Ctext%20y%3D%22.9em%22%20font-size%3D%2290%22%3E%F0%9F%8C%9E%3C/text%3E%3C/svg%3E">
     <link rel="alternate" type="application/rss+xml" href="{RSS}">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -348,9 +348,20 @@
     </div>
 
     <script>
+        function updateTitle() {
+            const isLarge = document.getElementById('container').classList.contains('full-width');
+            const isHelvetica = document.body.classList.contains('font-helvetica');
+            if (isHelvetica) {
+                document.title = isLarge ? 'TEXT' : 'text';
+            } else {
+                document.title = isLarge ? '𝐓𝐄𝐗𝐓' : '𝐭𝐞𝐱𝐭';
+            }
+        }
+
         function toggleSize() {
             const isLarge = document.getElementById('container').classList.toggle('full-width');
             document.getElementById('btn-size').setAttribute('aria-pressed', String(isLarge));
+            updateTitle();
         }
 
         function toggleFont() {
@@ -360,6 +371,21 @@
             btn.title = isHelvetica
                 ? 'Current font: Helvetica (click for Baskerville)'
                 : 'Current font: Baskerville (click for Helvetica)';
+            updateTitle();
+        }
+
+        function updateFavicon(isDark) {
+            const emoji = isDark ? '🌚' : '🌞';
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y=".9em" font-size="90">${emoji}</text></svg>`;
+            const href = 'data:image/svg+xml,' + encodeURIComponent(svg);
+            const existing = document.getElementById('favicon');
+            if (existing) existing.remove();
+            const link = document.createElement('link');
+            link.id = 'favicon';
+            link.rel = 'icon';
+            link.type = 'image/svg+xml';
+            link.href = href;
+            document.head.appendChild(link);
         }
 
         function toggleColors() {
@@ -370,6 +396,7 @@
             btn.title = isDark
                 ? 'Switch to black text on white background'
                 : 'Switch to white text on black background';
+            updateFavicon(isDark);
         }
 
         // Search words/phrases using CSS Custom Highlight API (with Range selection fallback)
